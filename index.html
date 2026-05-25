@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⭐ IntellectaQuiz | Evaluación en Tiempo Real</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div id="app-container">
+        
+        <section id="view-auth" class="view active">
+            <div class="auth-card">
+                <h1>⭐ IntellectaQuiz</h1>
+                <p>Plataforma Educativa Premium</p>
+                <form id="auth-form">
+                    <input type="email" id="email" placeholder="Correo electrónico" required>
+                    <input type="password" id="password" placeholder="Contraseña" required>
+                    <div id="register-fields" style="display: none;">
+                        <input type="text" id="fullname" placeholder="Nombre Completo">
+                        <select id="course">
+                            <option value="1ro">1ro</option>
+                            <option value="2do">2do</option>
+                            <option value="3ro">3ro</option>
+                            <option value="4to">4to</option>
+                            <option value="5to">5to</option>
+                            <option value="6to">6to</option>
+                        </select>
+                        <select id="level">
+                            <option value="Inicial">Inicial</option>
+                            <option value="Primaria">Primaria</option>
+                            <option value="Secundaria">Secundaria</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary" id="btn-auth-submit">Ingresar</button>
+                    <p class="toggle-auth" id="toggle-auth-mode">¿No tienes cuenta? Regístrate aquí</p>
+                </form>
+            </div>
+        </section>
+
+        <section id="view-student" class="view hidden">
+            <header class="app-header">
+                <div class="user-info">Hola, <span id="student-name">Estudiante</span></div>
+                <button id="btn-logout" class="btn-secondary">Salir</button>
+            </header>
+            <main class="dashboard-content">
+                <div class="stats-grid">
+                    <div class="stat-card">Promedio <span id="student-avg">0%</span></div>
+                    <div class="stat-card">Evaluaciones <span id="student-count">0</span></div>
+                </div>
+                <h2>Esperando evaluación...</h2>
+                <p>El administrador iniciará la evaluación pronto.</p>
+                
+                <div id="results-area" class="hidden" style="margin-top: 20px;">
+                    <h2>Últimos Resultados</h2>
+                    <div class="stat-card" id="pdf-content">
+                        <h3 id="pdf-name">Nombre</h3>
+                        <p id="pdf-course">Curso - Nivel</p>
+                        <p>Puntaje: <strong id="pdf-score">0/0</strong></p>
+                    </div>
+                    <button id="btn-download-pdf" class="btn-primary" style="margin-top:10px;">Descargar PDF Profesional</button>
+                </div>
+            </main>
+        </section>
+
+        <section id="view-admin" class="view hidden">
+            <header class="app-header admin-header">
+                <h2>Panel Docente Admin</h2>
+                <button id="btn-admin-logout" class="btn-secondary">Salir</button>
+            </header>
+            <main class="dashboard-content">
+                <div class="admin-controls">
+                    <h3>1. Importar Evaluación (.TXT)</h3>
+                    <textarea id="txt-importer" placeholder="Pega el texto aquí con el formato oficial..."></textarea>
+                    
+                    <h3>2. Configurar y Lanzar</h3>
+                    <div class="exam-controls">
+                        <select id="select-level-admin">
+                            <option value="Inicial">Inicial</option>
+                            <option value="Primaria">Primaria</option>
+                            <option value="Secundaria">Secundaria</option>
+                        </select>
+                        <button id="btn-start-exam" class="btn-success">INICIAR EVALUACIÓN</button>
+                        <button id="btn-stop-exam" class="btn-danger hidden">FINALIZAR Y MOSTRAR RESULTADOS</button>
+                    </div>
+                </div>
+                <div class="live-monitor">
+                    <h3>Monitor en Vivo</h3>
+                    <ul id="active-students-list"></ul>
+                </div>
+            </main>
+        </section>
+
+        <section id="view-exam-locked" class="view hidden locked-mode">
+            <div class="exam-header">
+                <div class="timer" id="exam-timer">En curso...</div>
+                <div class="progress" id="exam-progress">Pregunta 1</div>
+            </div>
+            <div class="question-container">
+                <h2 id="current-question">Cargando pregunta...</h2>
+                <div id="options-grid" class="options-grid">
+                    </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="app-footer">
+        Kabert Studio - LMKE | <a href="https://github.com/kabertpro/IntellectaQuiz" target="_blank">Repositorio Github</a>
+    </footer>
+
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
